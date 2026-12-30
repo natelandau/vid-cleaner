@@ -19,7 +19,7 @@ uv run duty test -k downmix   # extra args pass through to pytest; filtered runs
 
 ## Commits
 
-- Conventional Commits format. A commitizen hook rejects other messages.
+- Conventional Commits format. A `committed` hook rejects other messages on commit and on push.
 - The commit hook runs `duty test` against the staged state with unstaged changes stashed, so each commit must pass on its own.
 
 ## Settings

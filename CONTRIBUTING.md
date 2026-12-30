@@ -61,7 +61,7 @@ The project uses these conventions:
 
 ## Commit a change
 
-Commit messages use the [Conventional Commits](https://www.conventionalcommits.org/) format, and [Commitizen](https://github.com/commitizen-tools/commitizen) checks each message. To write a commit message with prompts, run `uv run cz c`.
+Commit messages use the [Conventional Commits](https://www.conventionalcommits.org/) format, and [committed](https://github.com/crate-ci/committed) checks each message when you commit and when you push. To write a commit message with prompts, run `uv run cz c`.
 
 Each commit runs the prek hooks. The hooks run the linters and the full test suite against the staged changes, so each commit must pass on its own. Version numbers follow [Semantic Versioning](https://semver.org/).
 

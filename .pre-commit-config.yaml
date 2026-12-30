@@ -4,16 +4,8 @@ default_install_hook_types: [commit-msg, pre-commit, pre-push]
 default_stages: [pre-commit, manual]
 fail_fast: true
 repos:
-  - repo: "https://github.com/commitizen-tools/commitizen"
-    rev: ace110dad65751d559e9ffd239752f6f5e8f6f1e  # frozen: v4.20.0
-    hooks:
-      - id: commitizen
-      - id: commitizen-branch
-        stages:
-          - pre-push
-
   - repo: "https://github.com/pre-commit/pygrep-hooks"
-    rev: 3a6eb0fadf60b3cccfd80bad9dbb6fae7e47b316  # frozen: v1.10.0
+    rev: 3a6eb0fadf60b3cccfd80bad9dbb6fae7e47b316 # frozen: v1.10.0
     hooks:
       - id: python-check-mock-methods
       - id: python-no-eval
@@ -22,7 +14,7 @@ repos:
       - id: text-unicode-replacement-char
 
   - repo: "https://github.com/pre-commit/pre-commit-hooks"
-    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
     hooks:
       - id: check-added-large-files
       - id: check-ast
@@ -47,27 +39,39 @@ repos:
       - id: end-of-file-fixer
 
   - repo: "https://github.com/adrienverge/yamllint.git"
-    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530  # frozen: v1.38.0
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
     hooks:
       - id: yamllint
         files: ^.*\.(yaml|yml)$
         entry: yamllint --strict --config-file .yamllint.yml
 
-  - repo: "https://github.com/gitleaks/gitleaks"
-    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+  - repo: "https://github.com/betterleaks/betterleaks"
+    rev: bc75d2b1c15aa90276023ec7fd4c61ef5853af76 # frozen: v2.0.3
     hooks:
-      - id: gitleaks
+      - id: betterleaks
 
   - repo: "https://github.com/crate-ci/committed"
-    rev: 02af07ed1d11ad69a96ab75f08c9831a4e2c00da  # frozen: v1.1.12
+    rev: 02af07ed1d11ad69a96ab75f08c9831a4e2c00da # frozen: v1.1.12
     hooks:
       - id: committed
         stages: [commit-msg]
+      # Recheck every commit being pushed: --no-verify skips the check above, which also
+      # lets wip and fixup! commits through
+      - id: committed
+        name: committed (commits being pushed)
+        # The pushed ref can differ from the checked-out branch, and ^{commit} resolves an
+        # annotated tag, which committed cannot read. A shell expands the
+        # variable, because prek and pre-commit pass args literally.
+        entry: bash -c 'committed --no-wip --no-fixup "origin/HEAD..${PRE_COMMIT_TO_REF:-HEAD}^{commit}"'
+        args: []
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
 
   # mirrors-typos is a fork of typos that removes the v.1 mutable tag.
   # Commit messages only; the duty typos hook below checks files.
   - repo: "https://github.com/adhtruong/mirrors-typos"
-    rev: 0c917027d64779efad4ad67fa85d47c666e33343  # frozen: v1.52.2
+    rev: 0c917027d64779efad4ad67fa85d47c666e33343 # frozen: v1.52.2
     hooks:
       - id: typos
         args: ["--force-exclude"]
